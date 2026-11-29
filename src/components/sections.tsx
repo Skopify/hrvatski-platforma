@@ -18,7 +18,8 @@ export type SectionKey =
   | "oefenen"
   | "woorden"
   | "voortgang"
-  | "gesprek";
+  | "gesprek"
+  | "muziek";
 
 export interface Section {
   key: SectionKey;
@@ -41,6 +42,7 @@ export const SECTIONS: Section[] = [
   { key: "woorden", href: "/woorden", label: "Woorden", doodle: "bubble", pop: "var(--color-pop-lime)", deep: "#7bc40a" },
   { key: "voortgang", href: "/voortgang", label: "Voortgang", doodle: "chart", pop: "var(--color-pop-coral)", deep: "#ff5a4d" },
   { key: "gesprek", href: "/gesprek", label: "Gesprek", doodle: "praat", pop: "var(--color-pop-aqua)", deep: "#12b5c4" },
+  { key: "muziek", href: "/muziek", label: "Muziek", doodle: "noot", pop: "var(--color-pop-orchid)", deep: "#c93fd1" },
 ];
 
 /** Welke sectie hoort bij dit pad. Pagina's buiten het menu lenen de stift van hun familie. */

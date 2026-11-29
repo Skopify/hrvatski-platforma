@@ -43,9 +43,14 @@ function useIndicator(activeIndex: number) {
       if (!ul || !a || !a.offsetParent) return setBox(null);
       const u = ul.getBoundingClientRect();
       const r = a.getBoundingClientRect();
-      setBox({ x: r.left - u.left, y: r.top - u.top, w: r.width, h: r.height });
+      // Binnen een schuivende lijst telt de plek in de inhoud, niet op het scherm.
+      setBox({ x: r.left - u.left + ul.scrollLeft, y: r.top - u.top + ul.scrollTop, w: r.width, h: r.height });
     };
     measure();
+    // Staat het actieve item buiten beeld in een korte lijst, schuif het dan in zicht.
+    const lijst = list.current;
+    const item = lijst?.querySelectorAll<HTMLElement>("[data-nav]")[activeIndex];
+    if (lijst && item && lijst.scrollHeight > lijst.clientHeight) item.scrollIntoView({ block: "nearest" });
     const ro = new ResizeObserver(measure);
     if (list.current) ro.observe(list.current);
     const t = requestAnimationFrame(() => setAnimate(true));
@@ -126,7 +131,7 @@ export function Nav({
         aria-label="Hoofdnavigatie"
         className="sticky top-0 z-40 hidden h-dvh w-[92px] shrink-0 flex-col border-r-2 border-outline bg-surface px-2.5 pb-4 pt-5 md:flex lg:w-[268px] lg:px-4"
       >
-        <Link href="/" className="mb-5 flex items-center justify-center gap-3 px-1 lg:justify-start" title="Hrvatski — leerplatform">
+        <Link href="/" className="mb-3 flex items-center justify-center gap-3 px-1 lg:justify-start" title="Hrvatski — leerplatform">
           <Logo size={38} />
           <span className="hidden leading-none lg:block">
             <span className="display block text-[24px]">Hrvatski</span>
@@ -135,23 +140,25 @@ export function Nav({
         </Link>
 
         <SearchButton compact className="mx-auto mb-4 h-10 w-10 justify-center rounded-lg border-2 border-outline bg-plane lg:hidden" />
-        <SearchButton className="mb-5 hidden h-11 rounded-xl border-2 border-outline bg-plane px-3 lg:flex" />
+        <SearchButton className="mb-3 hidden h-11 shrink-0 rounded-xl border-2 border-outline bg-plane px-3 lg:flex" />
 
-        <ul ref={side.list} className="relative flex flex-1 flex-col gap-1.5">
+        {/* Past de lijst niet (lage schermen), dan schuift alleen de lijst: account en instellingen blijven in beeld.
+            De marge en vulling houden ruimte voor de harde schaduw van het blok. */}
+        <ul ref={side.list} className="relative -m-1 flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto overflow-x-hidden p-1 [scrollbar-width:none] lg:gap-1">
           {side.box ? block(side.box, side.animate, "16px 19px 17px 20px / 19px 16px 20px 17px") : null}
           {SECTIONS.map((s, i) => {
             const on = i === activeIndex;
             const badge = s.key === "oefenen" && due > 0 ? due : null;
             return (
-              <li key={s.href} className="relative">
+              <li key={s.href} className="relative shrink-0">
                 <Link
                   href={s.href}
                   data-nav
                   aria-current={on ? "page" : undefined}
-                  className="group relative flex flex-col items-center gap-1 rounded-xl px-1 py-2 lg:flex-row lg:gap-3 lg:px-3 lg:py-2"
+                  className="group relative flex flex-col items-center gap-0.5 rounded-xl px-1 py-1.5 lg:flex-row lg:gap-3 lg:px-3 lg:py-1.5"
                 >
                   <span className="relative transition-transform duration-150 ease-out group-active:scale-90">
-                    <Doodle name={s.doodle} size={30} color={on ? "#ffffff" : s.pop} opVlak={on} />
+                    <Doodle name={s.doodle} size={26} color={on ? "#ffffff" : s.pop} opVlak={on} />
                     {badge ? (
                       <span className="num absolute -right-2 -top-1.5 min-w-[19px] rounded-full border-2 border-outline bg-surface px-1 text-center text-[12px] text-ink leading-[15px] text-on-pop lg:hidden">
                         {badge > 99 ? "99" : badge}
@@ -178,7 +185,7 @@ export function Nav({
         <Link
           href="/account"
           aria-label={`Account van ${gebruiker.naam}`}
-          className="mb-3 hidden items-center gap-2.5 rounded-full border-2 border-outline bg-plane px-2 py-1.5 md:flex lg:px-2.5"
+          className="mb-2.5 mt-2 hidden items-center gap-2.5 rounded-full border-2 border-outline bg-plane px-2 py-1 md:flex lg:px-2.5"
         >
           <span aria-hidden className="num flex h-8 w-8 shrink-0 -rotate-3 items-center justify-center rounded-full border-2 border-outline bg-pop-lilac text-[14px] text-on-pop">
             {gebruiker.naam.slice(0, 1).toUpperCase()}
@@ -187,7 +194,7 @@ export function Nav({
         </Link>
 
         {/* Het dagdoel blijft op elke pagina in beeld: de reden om nog één ronde te doen. */}
-        <div className="mb-3 hidden px-1 md:block" title={`Dagdoel: ${todayXp} van ${goalXp} XP`}>
+        <div className="mb-2.5 hidden px-1 md:block" title={`Dagdoel: ${todayXp} van ${goalXp} XP`}>
           <p className="hand mb-1.5 hidden items-baseline justify-between text-[13px] font-bold lg:flex">
             <span>Dagdoel</span>
             <span className="num">{Math.min(todayXp, goalXp)} / {goalXp}</span>
@@ -196,7 +203,7 @@ export function Nav({
         </div>
 
         {/* Reeks en XP als twee stickers, en het thema. */}
-        <div className="flex flex-col items-center gap-3 border-t-2 border-dashed border-line-strong pt-4 lg:flex-row lg:justify-between">
+        <div className="flex flex-col items-center gap-3 border-t-2 border-dashed border-line-strong pt-2.5 lg:flex-row lg:justify-between">
           <div className="flex flex-col items-center gap-2 lg:flex-row">
             <span
               title={`Reeks: ${streak} ${streak === 1 ? "dag" : "dagen"}`}

@@ -43,6 +43,7 @@ jobs:
           npm run check:fase1
           npm run check:fase15
           npm run check:gesprek
+          npm run check:muziek
           npm run check:beveiliging
           npm run check:migraties
           npm run check:levenscyclus

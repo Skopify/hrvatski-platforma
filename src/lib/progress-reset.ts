@@ -34,7 +34,7 @@ import { backupDatabase } from "./db/backup";
  * eerst leeg zijn. Daarom staat card achteraan.
  */
 /*
-  `schrijfwerk` staat hier met opzet niet bij.
+  `schrijfwerk` en `liedje` staan hier met opzet niet bij.
 
   Voortgang wissen betekent: opnieuw beginnen met leren. Het betekent niet dat
   de teksten die je zelf geschreven hebt weg moeten. Die zijn geen meting maar

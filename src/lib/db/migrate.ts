@@ -10,6 +10,7 @@ import { sql as plaatsing } from "./migrations/007-plaatsing";
 import { sql as moduleVoortgang } from "./migrations/008-module-voortgang";
 import { sql as nakijken } from "./migrations/009-nakijken";
 import { sql as schrijven } from "./migrations/010-schrijven";
+import { sql as muziek } from "./migrations/011-muziek";
 
 /**
  * Migraties.
@@ -49,6 +50,7 @@ export const MIGRATIES: Migratie[] = [
   { id: 8, naam: "voortgang per module", up: uitTekst(moduleVoortgang) },
   { id: 9, naam: "nakijkregister", up: uitTekst(nakijken) },
   { id: 10, naam: "schrijfwerk", up: uitTekst(schrijven) },
+  { id: 11, naam: "muziek", up: uitTekst(muziek) },
 ];
 
 export const LATEST_VERSION = MIGRATIES.reduce((n, m) => Math.max(n, m.id), 0);

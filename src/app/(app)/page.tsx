@@ -126,7 +126,6 @@ export default function DashboardPage() {
                   ? "niets te herhalen. tijd om verder te gaan!"
                   : "lees een verhaal, of kom later terug."}
             </p>
-            <Arrow className="absolute -bottom-9 left-[17rem] hidden h-11 w-14 sm:block" />
           </div>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -138,6 +137,9 @@ export default function DashboardPage() {
                 </svg>
               </Link>
             ) : null}
+            {/* Een kwartslag gedraaid: de pijl komt uit het zinnetje erboven en wijst de hoofdknop aan,
+                hoe breed die ook is, omdat hij er in de rij direct naast staat. */}
+            {due > 0 ? <PijlNaarKnop /> : null}
             {nextLessonData ? (
               <Link
                 href={`/lessen/${nextLessonData.number}`}
@@ -146,6 +148,7 @@ export default function DashboardPage() {
                 {nextLesson?.status === "in_progress" ? "Hervat je les" : "Volgende les"}
               </Link>
             ) : null}
+            {due === 0 && nextLessonData ? <PijlNaarKnop /> : null}
           </div>
 
           <div className="mt-6">
@@ -348,4 +351,8 @@ export default function DashboardPage() {
       </section>
     </Page>
   );
+}
+
+function PijlNaarKnop() {
+  return <Arrow className="-mt-5 hidden h-12 w-14 shrink-0 rotate-90 self-start sm:block" />;
 }

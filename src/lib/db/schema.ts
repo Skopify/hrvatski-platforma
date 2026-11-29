@@ -325,3 +325,15 @@ export const schrijfwerk = sqliteTable("schrijfwerk", {
   bijgewerkt: integer("bijgewerkt").notNull(),
   afgerond: integer("afgerond"),
 });
+
+/** Nummers met je eigen vertaling per regel — zie migratie 011. */
+export const liedje = sqliteTable("liedje", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  titel: text("titel").notNull(),
+  artiest: text("artiest").notNull().default(""),
+  link: text("link").notNull().default(""),
+  lyrics: text("lyrics").notNull(),
+  vertaling: text("vertaling").notNull().default("[]"),
+  gemaakt: integer("gemaakt").notNull(),
+  bijgewerkt: integer("bijgewerkt").notNull(),
+});
